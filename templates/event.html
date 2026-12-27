@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ e.title }}</h2>
+<p>{{ e.event_date }} at {{ e.venue }}. Registered: {{ attendees|length }} of {{ e.capacity }}</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+  <input name="name" placeholder="Name" required aria-label="Name">
+  <input name="email" type="email" placeholder="Email" required aria-label="Email">
+  <button>Register</button>
+</form>
+<h3>Attendees</h3>
+<ul>{% for a in attendees %}<li>{{ a.name }} ({{ a.email }})</li>{% else %}<li>No one has registered yet.</li>{% endfor %}</ul>
+<form method="post" action="{{ url_for('delete', event_id=e.id) }}" onsubmit="return confirm('Delete this event and its registrations?')">
+  <button>Delete event</button>
+</form>
+{% endblock %}

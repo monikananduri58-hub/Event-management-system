@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create an event</h2>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post">
+  <input name="title" placeholder="Event title" required aria-label="Event title">
+  <input name="date" type="date" min="{{ today }}" required aria-label="Date">
+  <input name="venue" placeholder="Venue" required aria-label="Venue">
+  <input name="capacity" type="number" min="1" max="100000" placeholder="Capacity" required aria-label="Capacity">
+  <button>Create event</button>
+</form>
+<h2>Events</h2>
+{% for e in events %}
+<div class="card">
+  <strong><a href="{{ url_for('event', event_id=e.id) }}">{{ e.title }}</a></strong>
+  <p>{{ e.event_date }} at {{ e.venue }}. Registered: {{ e.registered }} of {{ e.capacity }}</p>
+</div>
+{% else %}
+<p>No events yet. Create one above.</p>
+{% endfor %}
+{% endblock %}
